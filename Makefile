@@ -2,9 +2,6 @@
 SHELL = /usr/bin/env bash
 .SHELLFLAGS = -o pipefail -ec
 
-# K8s version used by envtest
-ENVTEST_K8S_VERSION = 1.35.0
-
 .PHONY: all
 all: scaffold clm
 
@@ -87,7 +84,9 @@ setup-envtest: $(LOCALBIN) ## Install setup-envtest
 
 .PHONY: envtest
 envtest: setup-envtest ## Install envtest binaries
-	@ENVTESTDIR=$$($(LOCALBIN)/setup-envtest use $(ENVTEST_K8S_VERSION) --bin-dir $(LOCALBIN) -p path) && \
+	@K8S_VERSION=$$(go list -m -f '1{{slice .Version 2}}' k8s.io/api) && \
+	ENVTESTDIR=$$($(LOCALBIN)/setup-envtest use "<=$$K8S_VERSION!" --bin-dir $(LOCALBIN) -p path) && \
+	echo "Using envtest Kubernetes version: $$(basename $$ENVTESTDIR)" && \
 	chmod -R u+w $$ENVTESTDIR && \
 	rm -f $(LOCALBIN)/k8s/current && \
 	ln -s $$ENVTESTDIR $(LOCALBIN)/k8s/current

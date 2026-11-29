@@ -47,7 +47,6 @@ type Config struct {
 	ControllerToolsVersion         string `json:"controllerToolsVersion,omitempty"`
 	CodeGeneratorVersion           string `json:"codeGeneratorVersion,omitempty"`
 	AdmissionWebhookRuntimeVersion string `json:"admissionWebhookRuntimeVersion,omitempty"`
-	EnvtestKubernetesVersion       string `json:"envtestKubernetesVersion,omitempty"`
 	Image                          string `json:"image,omitempty"`
 }
 
@@ -91,7 +90,6 @@ var (
 	controllerToolsVersion         = "v0.21.0"
 	codeGeneratorVersion           = "v0.36.0"
 	admissionWebhookRuntimeVersion = "v0.1.100"
-	envtestKubernetesVersion       = "1.35.0"
 )
 
 func main() {
@@ -119,7 +117,6 @@ func main() {
 	pflag.StringVar(&config.ControllerToolsVersion, "controller-tools-version", controllerToolsVersion, "Controller-tools version to be used")
 	pflag.StringVar(&config.CodeGeneratorVersion, "code-generator-version", codeGeneratorVersion, "Code-generator version to be used")
 	pflag.StringVar(&config.AdmissionWebhookRuntimeVersion, "admission-webhook-runtime-version", admissionWebhookRuntimeVersion, "Admission-webhook-runtime version to be used")
-	pflag.StringVar(&config.EnvtestKubernetesVersion, "envtest-kubernetes-version", envtestKubernetesVersion, "Kubernetes version to be used by envtest")
 	pflag.StringVar(&config.Image, "image", "controller:latest", "Name of the Docker/OCI image produced by this project")
 	pflag.BoolVar(&skipPostProcessing, "skip-post-processing", false, "Skip post-processing")
 	pflag.CommandLine.SortFlags = false
